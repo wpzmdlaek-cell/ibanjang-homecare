@@ -398,6 +398,34 @@
   .mobile-bar .mb-sms{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.28)}
   .mobile-bar svg{width:17px;height:17px}
 
+  /* ===== 홍보송 플로팅 버튼 ===== */
+  .bgm-toggle{
+    position:fixed;right:24px;bottom:24px;z-index:70;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:11px 19px 11px 14px;border-radius:999px;cursor:pointer;
+    font-family:var(--font);font-weight:700;font-size:14.2px;letter-spacing:-.01em;line-height:1;
+    color:var(--gold-light);
+    background:linear-gradient(180deg,rgba(22,41,74,.97),var(--navy));
+    border:1px solid rgba(201,162,77,.55);
+    box-shadow:0 10px 26px rgba(10,21,38,.30),inset 0 1px 0 rgba(255,255,255,.07);
+    -webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px);
+    transition:transform .18s ease,box-shadow .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .bgm-toggle:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(10,21,38,.36)}
+  .bgm-toggle:active{transform:translateY(0)}
+  .bgm-toggle .bgm-note{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    color:#20180a;font-size:13px;font-weight:800;
+  }
+  .bgm-toggle[data-state="playing"]{color:#fff;border-color:rgba(230,201,135,.92);background:linear-gradient(180deg,#16294a,var(--navy-deep))}
+  .bgm-toggle[data-state="playing"] .bgm-note{animation:bgm-pulse 1.7s ease-in-out infinite}
+  @keyframes bgm-pulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(201,162,77,.5)}
+    50%{transform:scale(1.09);box-shadow:0 0 0 7px rgba(201,162,77,0)}
+  }
+
   /* ===== 반응형 ===== */
   @media (max-width:1020px){
     .hero-in{grid-template-columns:1fr;gap:44px;padding:60px 0 66px}
@@ -427,6 +455,9 @@
     .hero-tags span{font-size:12.2px}
     .svc{padding:26px 22px 24px}
     .contact-actions .btn{flex:1 1 46%}
+    .bgm-toggle{right:16px;bottom:84px;padding:9px 15px 9px 11px;gap:8px;font-size:13.2px}
+    .bgm-toggle .bgm-note{width:21px;height:21px;font-size:12px}
+    footer{padding-bottom:104px}
   }
   @media (max-width:560px){
     .kicker{border-radius:12px;line-height:1.6}
@@ -437,6 +468,10 @@
     .hero-in{padding-top:44px}
     .faq-a{padding-left:4px}
     .contact-phone{font-size:36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bgm-toggle,.bgm-toggle:hover{transform:none;transition:none}
+    .bgm-toggle[data-state="playing"] .bgm-note{animation:none}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
@@ -1028,6 +1063,88 @@
     "https://clip.naver.com/@ibanjang_homecare"
   ]
 }
+</script>
+
+<!-- ================= 홍보송 (배경음악) ================= -->
+<audio id="ibanjang-bgm" src="./bgm.mp3" preload="auto" loop playsinline></audio>
+<button id="bgm-toggle" class="bgm-toggle" type="button" data-state="paused" aria-pressed="false" aria-label="홍보송 재생">
+  <span class="bgm-note" aria-hidden="true">♪</span>
+  <span class="bgm-label">홍보송</span>
+</button>
+<script>
+(function(){
+  var audio = document.getElementById('ibanjang-bgm');
+  var btn = document.getElementById('bgm-toggle');
+  if(!audio || !btn) return;
+
+  var label = btn.querySelector('.bgm-label');
+  var userPaused = false;   // 버튼으로 직접 끈 경우: 다른 곳을 눌러도 다시 켜지 않음
+  var armed = false;        // 첫 터치/클릭 대기 중인지
+  var GESTURES = ['pointerdown','touchstart','click','keydown'];
+
+  function setState(playing){
+    btn.dataset.state = playing ? 'playing' : 'paused';
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? '홍보송 일시정지' : '홍보송 재생');
+    label.textContent = playing ? '재생중' : '홍보송 듣기';
+  }
+
+  function playSafely(){
+    var p;
+    try{ p = audio.play(); }catch(e){ return; }
+    if(p && typeof p.catch === 'function'){
+      p.catch(function(){ setState(false); });
+    }
+  }
+
+  function disarm(){
+    if(!armed) return;
+    armed = false;
+    for(var i=0;i<GESTURES.length;i++){
+      document.removeEventListener(GESTURES[i], onFirstGesture, true);
+    }
+  }
+
+  function arm(){
+    if(armed) return;
+    armed = true;
+    for(var i=0;i<GESTURES.length;i++){
+      document.addEventListener(GESTURES[i], onFirstGesture, true);
+    }
+  }
+
+  function onFirstGesture(e){
+    // 사용자가 음악 버튼으로 직접 끈 뒤에는 다른 곳을 눌러도 켜지지 않음
+    if(userPaused){ disarm(); return; }
+    // 버튼 자체를 누른 것은 버튼 동작(토글)에 맡김
+    if(btn === e.target || btn.contains(e.target)) return;
+    playSafely();
+    disarm();
+  }
+
+  audio.addEventListener('play', function(){ setState(true); });
+  audio.addEventListener('playing', function(){ disarm(); });
+  audio.addEventListener('pause', function(){ setState(false); });
+  setState(false);
+
+  // 1) 페이지 로드 후 곧바로 자동재생 시도
+  playSafely();
+
+  // 2) 브라우저 정책으로 막혔으면(또는 아직 재생 전이면) 첫 터치·클릭·키 입력에서 즉시 재생
+  arm();
+
+  // 버튼: 재생 ↔ 일시정지
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      userPaused = false;
+      playSafely();
+      disarm();
+    }else{
+      userPaused = true;
+      audio.pause();
+    }
+  });
+})();
 </script>
 </body>
 </html>
