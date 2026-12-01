@@ -485,6 +485,173 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   }
+
+  /* ================= v2 : 실제 시공 사진·영상 ================= */
+  /* 히어로 배경 */
+  .hero{background:#0a1526}
+  .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(100deg,rgba(9,19,35,.93) 0%,rgba(9,19,35,.76) 32%,rgba(9,19,35,.34) 62%,rgba(9,19,35,.58) 100%),
+      radial-gradient(760px 460px at 84% 10%,rgba(201,162,77,.20),transparent 64%);
+  }
+  .hero::before{opacity:.30}
+  .hero-in{position:relative;z-index:2;padding-left:24px;padding-right:24px}
+  @media (max-width:860px){.hero-in{padding-left:18px;padding-right:18px}}
+  .hero-link{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:14px;font-weight:700;color:var(--gold-light);border-bottom:1px solid rgba(230,201,135,.35);padding-bottom:3px}
+  .hero-link svg{width:14px;height:14px;transition:transform .2s}
+  .hero-link:hover svg{transform:translateX(3px)}
+  .hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 0 54px;position:relative;z-index:2}
+  .hero-strip figure{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.38);background:#0d1a2d}
+  .hero-strip img{width:100%;height:152px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+  .hero-strip figure:hover img{transform:scale(1.06)}
+  .hero-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 9px;font-size:12.4px;font-weight:800;color:#fff;letter-spacing:-.02em;background:linear-gradient(180deg,rgba(6,12,22,0),rgba(6,12,22,.88))}
+  .hero-strip figcaption span{color:var(--gold-light);font-weight:700;margin-right:6px}
+  @media (max-width:860px){
+    .hero-strip{grid-template-columns:1fr 1fr;gap:9px;padding-bottom:34px}
+    .hero-strip img{height:106px}
+    .hero-strip figcaption{font-size:11.4px;padding:12px 9px 7px}
+  }
+
+  /* 시공 품목 카드 + 썸네일 */
+  .svc{padding:0}
+  .svc-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9eef5;border-bottom:1px solid var(--line)}
+  .svc-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+  .svc:hover .svc-thumb img{transform:scale(1.055)}
+  .svc-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,19,35,0) 52%,rgba(9,19,35,.46));pointer-events:none}
+  .svc-tag{position:absolute;left:14px;bottom:12px;z-index:1;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#f3e7cb;background:rgba(9,19,35,.62);border:1px solid rgba(201,162,77,.45);padding:4px 9px;border-radius:6px;backdrop-filter:blur(3px)}
+  .svc-body{padding:24px 26px 26px}
+
+  /* ===== 섹션 공통 다크 ===== */
+  .dark-sec{background:linear-gradient(165deg,#0f1e36 0%,#0b1729 55%,#0a1526 100%);color:#fff;position:relative;overflow:hidden}
+  .dark-sec::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(201,162,77,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,77,.07) 1px,transparent 1px);
+    background-size:42px 42px;
+    -webkit-mask-image:radial-gradient(65% 75% at 50% 30%,#000,transparent 82%);
+            mask-image:radial-gradient(65% 75% at 50% 30%,#000,transparent 82%);
+  }
+  .dark-sec .wrap{position:relative;z-index:1}
+  .dark-sec .sec-head h2{color:#fff}
+  .dark-sec .sec-head p{color:#b7c3d4}
+
+  /* ================= 시공 갤러리 ================= */
+  #gallery{background:var(--paper)}
+  .gal-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 26px}
+  .gal-tab{
+    appearance:none;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:14px;font-weight:700;color:#43536a;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;transition:all .18s ease;
+  }
+  .gal-tab b{font-size:11.5px;font-weight:800;color:#8a94a4;font-variant-numeric:tabular-nums}
+  .gal-tab:hover{border-color:rgba(201,162,77,.55);color:var(--navy)}
+  .gal-tab.is-on{background:linear-gradient(180deg,#122542,#0f1e36);border-color:#0f1e36;color:#fff;box-shadow:0 8px 18px rgba(15,30,54,.18)}
+  .gal-tab.is-on b{color:var(--gold-light)}
+  .gal-grid{columns:3;column-gap:16px}
+  @media (max-width:1020px){.gal-grid{columns:2}}
+  @media (max-width:560px){.gal-grid{columns:2;column-gap:10px}}
+  .gal-item{
+    display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:#dfe6ef;
+    border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative;break-inside:avoid;
+    box-shadow:0 6px 18px rgba(15,30,54,.08);
+  }
+  @media (max-width:560px){.gal-item{margin-bottom:10px;border-radius:11px}}
+  .gal-item img{display:block;width:100%;height:auto}
+  .gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,19,35,0) 58%,rgba(9,19,35,.55));opacity:0;transition:opacity .25s}
+  .gal-item:hover::after,.gal-item:focus-visible::after{opacity:1}
+  .gal-item .gal-cap{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;
+    padding:10px 12px;text-align:left;color:#fff;font-size:12.5px;font-weight:700;line-height:1.45;
+    letter-spacing:-.02em;opacity:0;transform:translateY(6px);transition:all .25s;
+    background:linear-gradient(180deg,rgba(9,19,35,0),rgba(9,19,35,.82));
+  }
+  .gal-item:hover .gal-cap,.gal-item:focus-visible .gal-cap{opacity:1;transform:none}
+  .gal-item[hidden]{display:none}
+  .gal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:28px}
+  .gal-note{font-size:13.5px;color:var(--muted)}
+  .gal-note b{color:var(--navy)}
+
+  /* 라이트박스 */
+  .lb{position:fixed;inset:0;z-index:300;display:none;background:rgba(6,12,22,.95);padding:20px}
+  .lb.is-open{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .lb-stage{position:relative;max-width:min(1080px,96vw);max-height:82vh;display:flex;align-items:center;justify-content:center}
+  .lb-img{max-width:100%;max-height:82vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);display:block}
+  .lb-cap{color:#dbe4f0;font-size:14px;font-weight:600;margin-top:14px;text-align:center;max-width:min(1080px,92vw)}
+  .lb-cap span{color:var(--gold-light);font-weight:800;margin-right:8px}
+  .lb-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+    background:rgba(16,30,52,.72);color:#fff;cursor:pointer;display:grid;place-items:center;
+  }
+  .lb-btn svg{width:20px;height:20px}
+  .lb-btn:hover{background:rgba(201,162,77,.35);border-color:var(--gold)}
+  .lb-prev{left:-58px}.lb-next{right:-58px}
+  @media (max-width:760px){.lb-prev{left:2px}.lb-next{right:2px}.lb-btn{width:40px;height:40px}}
+  .lb-close{
+    position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.3);background:rgba(16,30,52,.7);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2;
+  }
+  .lb-close:hover{background:rgba(201,162,77,.35)}
+  .lb-count{position:absolute;top:22px;left:24px;color:#9fb0c6;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  body.lb-lock{overflow:hidden}
+
+  /* ================= 현장 영상 ================= */
+  .video-grid{display:grid;grid-template-columns:1fr 1fr .92fr;gap:22px;align-items:start}
+  @media (max-width:1020px){.video-grid{grid-template-columns:1fr 1fr;gap:18px}}
+  @media (max-width:760px){.video-grid{grid-template-columns:1fr;gap:18px}}
+  .vcard{margin:0;background:rgba(255,255,255,.04);border:1px solid rgba(201,162,77,.28);border-radius:18px;overflow:hidden}
+  .vwrap{position:relative;background:#060d18;display:flex;justify-content:center}
+  .vwrap video{width:100%;max-width:340px;height:auto;display:block;background:#000}
+  .vcard figcaption{padding:16px 18px 18px}
+  .vcard figcaption b{display:block;font-size:15.5px;color:#fff;letter-spacing:-.03em;line-height:1.45}
+  .vcard figcaption span{display:block;margin-top:6px;font-size:12.8px;color:#9fb0c6}
+  .shorts{display:grid;gap:10px}
+  .short{
+    display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:13px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    transition:all .2s ease;
+  }
+  .short:hover{background:rgba(201,162,77,.14);border-color:rgba(201,162,77,.55);transform:translateY(-2px)}
+  .short-ic{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;background:rgba(201,162,77,.16);color:var(--gold-light)}
+  .short-ic svg{width:17px;height:17px}
+  .short-txt{min-width:0;flex:1}
+  .short-txt b{display:block;font-size:13.8px;color:#fff;font-weight:700;letter-spacing:-.02em}
+  .short-txt span{display:block;font-size:11.8px;color:#93a3b8;margin-top:3px}
+  .short-go{color:var(--gold-light);font-size:12px;font-weight:800;white-space:nowrap}
+
+  /* ================= 시공 후기 ================= */
+  #review{background:var(--paper)}
+  .rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media (max-width:1020px){.rev-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.rev-grid{grid-template-columns:1fr 1fr;gap:12px}}
+  .rev{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s}
+  .rev:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(201,162,77,.45)}
+  .rev-thumb{aspect-ratio:4/3;overflow:hidden;background:#e9eef5}
+  .rev-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .rev:hover .rev-thumb img{transform:scale(1.05)}
+  .rev-body{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
+  .rev-tag{font-size:11px;font-weight:800;letter-spacing:.06em;color:#8a6a22;background:var(--gold-pale);display:inline-block;padding:3px 8px;border-radius:5px;align-self:flex-start}
+  .rev-body h4{font-size:14.5px;margin-top:10px;letter-spacing:-.03em;line-height:1.5;font-weight:800}
+  .rev-body p{margin-top:7px;font-size:12.6px;color:var(--muted);line-height:1.6;flex:1}
+  .rev-body .go{margin-top:12px;font-size:12.2px;font-weight:800;color:var(--navy);display:inline-flex;align-items:center;gap:5px}
+  .rev-body .go svg{width:12px;height:12px}
+  .review-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .review-more a{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#fff;background:var(--navy);padding:11px 18px;border-radius:10px}
+  .review-more a.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .review-more a svg{width:14px;height:14px}
+
+  @media (max-width:860px){
+    .svc-body{padding:20px 20px 22px}
+    .gal-tabs{gap:6px}
+    .gal-tab{font-size:12.8px;padding:8px 12px}
+    .lb-btn{width:38px;height:38px;background:rgba(10,20,36,.62)}
+    .lb-prev{left:4px}.lb-next{right:4px}
+    .lb-close{top:12px;right:12px;width:40px;height:40px}
+    .lb-count{top:16px;left:16px;font-size:12px}
+  }
+
 </style>
 </head>
 <body>
@@ -504,8 +671,9 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#service">시공 분야</a>
-      <a href="#why">이반장의 강점</a>
-      <a href="#process">진행 절차</a>
+      <a href="#gallery">시공 갤러리</a>
+      <a href="#video">현장 영상</a>
+      <a href="#review">출장 후기</a>
       <a href="#area">출장 지역</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
@@ -521,6 +689,9 @@
 
 <!-- ================= 히어로 ================= -->
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="images/hero.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+  </div>
   <div class="wrap hero-in">
     <div>
       <span class="kicker"><span class="dot"></span>구미 · 김천 · 칠곡 · 경산 · 대구 · 예천 · 안동 · 의성 · 군위 · 영주 출장 시공</span>
@@ -544,6 +715,9 @@
           문자로 사진 보내기
         </a>
       </div>
+      <a class="hero-link" href="#gallery">실제 시공 사진·영상 먼저 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
       <div class="hero-tags">
         <span><b>미세방충망</b> 30메쉬</span>
         <span><b>방범창</b> 설치</span>
@@ -591,6 +765,26 @@
       </ul>
     </aside>
   </div>
+  <div class="wrap">
+    <div class="hero-strip">
+      <figure>
+        <img src="images/g-mesh-3.webp" alt="거실 베란다 미세방충망 교체 시공" width="600" height="450" loading="lazy" decoding="async">
+        <figcaption><span>방충망</span>미세방충망 교체</figcaption>
+      </figure>
+      <figure>
+        <img src="images/g-guard-1.webp" alt="저층 주택 방범창 설치 시공" width="600" height="800" loading="lazy" decoding="async">
+        <figcaption><span>방범창</span>저층 창문 설치</figcaption>
+      </figure>
+      <figure>
+        <img src="images/g-pet-1.webp" alt="방문 펫도어 시공" width="600" height="800" loading="lazy" decoding="async">
+        <figcaption><span>펫도어</span>방문 맞춤 시공</figcaption>
+      </figure>
+      <figure>
+        <img src="images/g-hood-1.webp" alt="주방후드 교체 시공" width="600" height="800" loading="lazy" decoding="async">
+        <figcaption><span>주방후드</span>노후 후드 교체</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <!-- ================= 시공 분야 ================= -->
@@ -599,81 +793,97 @@
     <div class="sec-head">
       <span class="sec-eyebrow">SERVICE</span>
       <h2>집에서 생기는 일, 여섯 가지로 정리됩니다</h2>
-      <p>방충망·방범창부터 펫도어, 후드·환풍기, 문수리·도어락·조명, 빨래건조대까지 — 따로따로 부르지 않고 한 번에 점검하고 시공합니다.</p>
+      <p>방충망·방범창부터 펫도어, 후드·환풍기, 문수리·도어락·조명, 빨래건조대까지 — 따로따로 부르지 않고 한 번에 점검하고 시공합니다. 아래 사진은 모두 실제 시공 현장입니다.</p>
     </div>
 
     <div class="service-grid">
-      <!-- 1 -->
       <article class="svc">
-        <div class="svc-top">
-          <div class="svc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <div class="svc-thumb">
+          <img src="images/g-mesh-3.webp" alt="거실 베란다 3연창에 미세방충망을 교체한 실제 시공 사진" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="svc-tag">방충망·방범창</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <rect x="3" y="3" width="18" height="18" rx="2"/>
               <path d="M3 9h18M3 15h18M9 3v18M15 3v18" opacity=".45"/>
             </svg>
+            </div>
+            <span class="svc-num">01</span>
           </div>
-          <span class="svc-num">01</span>
-        </div>
-        <h3>미세방충망 · 방범방충망 · 방범창<span>방범창 설치 · 기특한방충망 구미본점 연계</span></h3>
-        <p class="desc">작은 벌레까지 막는 촘촘한 30메쉬 블랙 미세방충망과 방범용 방충망, 그리고 저층 주택·상가 창문에 방범창을 설치합니다. 창틀 상태를 확인하고 물구멍·모헤어까지 꼼꼼하게 마감합니다.</p>
-        <ul>
+          <h3>미세방충망 · 방범방충망 · 방범창<span>방범창 설치 · 기특한방충망 구미본점 연계</span></h3>
+          <p class="desc">작은 벌레까지 막는 촘촘한 30메쉬 블랙 미세방충망과 방범용 방충망, 그리고 저층 주택·상가 창문에 방범창을 설치합니다. 창틀 상태를 확인하고 물구멍·모헤어까지 꼼꼼하게 마감합니다.</p>
+          <ul>
           <li>30메쉬 블랙 미세방충망 시공</li>
           <li>방범용 방충망 교체 상담</li>
           <li>저층 주택·상가 창문 방범창 설치</li>
           <li>물구멍·모헤어 마감까지 세심하게</li>
-        </ul>
+          </ul>
+        </div>
       </article>
-
-      <!-- 2 -->
       <article class="svc">
-        <div class="svc-top">
-          <div class="svc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <div class="svc-thumb">
+          <img src="images/svc-pet.webp" alt="방문에 펫도어를 타공해 설치한 실제 시공 사진" loading="lazy" decoding="async" width="1000" height="750">
+          <span class="svc-tag">펫도어</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <ellipse cx="9" cy="6.5" rx="2" ry="2.6"/>
               <ellipse cx="15" cy="6.5" rx="2" ry="2.6"/>
               <ellipse cx="5.6" cy="11.4" rx="1.7" ry="2.2" transform="rotate(-18 5.6 11.4)"/>
               <ellipse cx="18.4" cy="11.4" rx="1.7" ry="2.2" transform="rotate(18 18.4 11.4)"/>
               <path d="M12 12.3c-2.6 0-4.8 2-4.8 4.3 0 1.7 1.2 2.7 2.7 2.7 1 0 1.6-.5 2.1-.5s1.1.5 2.1.5c1.5 0 2.7-1 2.7-2.7 0-2.3-2.2-4.3-4.8-4.3Z"/>
             </svg>
+            </div>
+            <span class="svc-num">02</span>
           </div>
-          <span class="svc-num">02</span>
-        </div>
-        <h3>펫도어 · 반려동물 전용문<span>베란다 · 세탁실 · 방문 맞춤 시공</span></h3>
-        <p class="desc">반려동물이 드나들 문이 필요할 때, 문의 재질과 두께를 보고 가장 맞는 방법으로 시공합니다. 문 상태를 먼저 확인하고 작업을 정합니다.</p>
-        <ul>
+          <h3>펫도어 · 반려동물 전용문<span>베란다 · 세탁실 · 방문 맞춤 시공</span></h3>
+          <p class="desc">반려동물이 드나들 문이 필요할 때, 문의 재질과 두께를 보고 가장 맞는 방법으로 시공합니다. 문 상태를 먼저 확인하고 작업을 정합니다.</p>
+          <ul>
           <li>베란다·세탁실·방문 펫도어</li>
           <li>문 종류에 맞춘 맞춤 시공</li>
           <li>시공 후 열림·닫힘 상태 점검</li>
-        </ul>
+          </ul>
+        </div>
       </article>
-
-      <!-- 3 -->
       <article class="svc">
-        <div class="svc-top">
-          <div class="svc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <div class="svc-thumb">
+          <img src="images/g-hood-1.webp" alt="주방후드(하츠 슬라이딩)를 교체한 실제 시공 사진" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="svc-tag">주방후드</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <path d="M4 3h16l-2 5H6L4 3Z"/>
               <path d="M6 8v6a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/>
               <circle cx="12" cy="14" r="2.4"/>
               <path d="M10.6 19.4 9.8 22M13.4 19.4l.8 2.6"/>
             </svg>
+            </div>
+            <span class="svc-num">03</span>
           </div>
-          <span class="svc-num">03</span>
-        </div>
-        <h3>주방후드 교체<span>노후 후드 · 전동댐퍼 · 배관</span></h3>
-        <p class="desc">냄새가 집 안에 남는 후드는 대부분 후드와 배관이 함께 막혀 있습니다. 전동댐퍼와 배관 상태까지 확인해 바깥으로 확실히 빠지도록 마무리합니다.</p>
-        <ul>
+          <h3>주방후드 교체<span>노후 후드 · 전동댐퍼 · 배관</span></h3>
+          <p class="desc">냄새가 집 안에 남는 후드는 대부분 후드와 배관이 함께 막혀 있습니다. 전동댐퍼와 배관 상태까지 확인해 바깥으로 확실히 빠지도록 마무리합니다.</p>
+          <ul>
           <li>노후 주방후드 철거·교체</li>
           <li>전동댐퍼·배관 연결 정리</li>
           <li>필터·마감 상태 점검</li>
-        </ul>
+          </ul>
+        </div>
       </article>
-
-      <!-- 4 -->
       <article class="svc">
-        <div class="svc-top">
-          <div class="svc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <div class="svc-thumb">
+          <img src="images/g-vent-1.webp" alt="욕실 천장에 환풍기를 교체 설치한 실제 시공 사진" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="svc-tag">욕실환풍기</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <circle cx="12" cy="12" r="8.6"/>
               <circle cx="12" cy="12" r="1.8"/>
               <path d="M12 10.2c-.4-2.6.6-4.8 2.5-5.1 1.8-.3 3 1.1 2.7 2.8-.3 1.9-2.3 3.3-5.2 4.1"/>
@@ -681,65 +891,212 @@
               <path d="M12 13.8c.4 2.6-.6 4.8-2.5 5.1-1.8.3-3-1.1-2.7-2.8.3-1.9 2.3-3.3 5.2-4.1"/>
               <path d="M10.2 12c-2.6.4-4.8-.6-5.1-2.5-.3-1.8 1.1-3 2.8-2.7 1.9.3 3.3 2.3 4.1 5.2"/>
             </svg>
+            </div>
+            <span class="svc-num">04</span>
           </div>
-          <span class="svc-num">04</span>
-        </div>
-        <h3>욕실환풍기 교체<span>습기 · 곰팡이 · 배기 정리</span></h3>
-        <p class="desc">환풍기가 약하면 습기와 곰팡이가 그대로 남습니다. 천장형 욕실환풍기를 새 제품으로 교체하고, 배기구와 전선 상태까지 함께 봐서 안전하게 마무리합니다.</p>
-        <ul>
+          <h3>욕실환풍기 교체<span>습기 · 곰팡이 · 배기 정리</span></h3>
+          <p class="desc">환풍기가 약하면 습기와 곰팡이가 그대로 남습니다. 천장형 욕실환풍기를 새 제품으로 교체하고, 배기구와 전선 상태까지 함께 봐서 안전하게 마무리합니다.</p>
+          <ul>
           <li>노후 욕실환풍기 교체</li>
           <li>배기구·역류방지 점검</li>
           <li>전선·마감 정리</li>
-        </ul>
+          </ul>
+        </div>
       </article>
-
-      <!-- 5 -->
       <article class="svc">
-        <div class="svc-top">
-          <div class="svc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <div class="svc-thumb">
+          <img src="images/g-door-1.webp" alt="상가 강화유리문 보조키·열쇠를 교체한 실제 시공 사진" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="svc-tag">문수리·도어락·LED</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <path d="M4 20.5h16"/>
               <rect x="6.6" y="3.2" width="10.8" height="17.3" rx="1.4"/>
               <circle cx="14.7" cy="12.2" r="1.1" fill="currentColor" stroke="none"/>
               <path d="M9.6 6.6v10.8" opacity=".35"/>
             </svg>
+            </div>
+            <span class="svc-num">05</span>
           </div>
-          <span class="svc-num">05</span>
-        </div>
-        <h3>문수리 · 도어락 · LED 조명<span>강화유리문 · 도어클로저 · 조명 교체</span></h3>
-        <p class="desc">문이 잘 닫히지 않거나 손잡이가 흔들릴 때, 도어락과 조명까지 한 번에 정리합니다. 상가 강화유리문과 도어클로저 조정도 방문해서 처리합니다.</p>
-        <ul>
+          <h3>문수리 · 도어락 · LED 조명<span>강화유리문 · 도어클로저 · 조명 교체</span></h3>
+          <p class="desc">문이 잘 닫히지 않거나 손잡이가 흔들릴 때, 도어락과 조명까지 한 번에 정리합니다. 상가 강화유리문과 도어클로저 조정도 방문해서 처리합니다.</p>
+          <ul>
           <li>강화유리문·방문·현관문 문수리</li>
           <li>도어클로저·도어락 설치·교체</li>
           <li>LED 조명 교체·설치</li>
-        </ul>
+          </ul>
+        </div>
       </article>
-
-      <!-- 6 -->
       <article class="svc">
-        <div class="svc-top">
-          <div class="svc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <div class="svc-thumb">
+          <img src="images/g-dryer-1.webp" alt="베란다 천장에 빨래건조대를 설치한 실제 시공 사진" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="svc-tag">빨래건조대</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <path d="M12 8.6V6.2a2.3 2.3 0 1 0-2.3-2.3"/>
               <path d="M12 9.4 3.4 15.2h17.2L12 9.4Z"/>
               <path d="M5.4 19.4h13.2"/>
             </svg>
+            </div>
+            <span class="svc-num">06</span>
           </div>
-          <span class="svc-num">06</span>
-        </div>
-        <h3>빨래건조대 설치 · 교체<span>베란다 천장형 · 철거 후 새로 고정</span></h3>
-        <p class="desc">처지거나 손잡이가 뻑뻑한 빨래건조대를 철거하고 새 제품으로 설치합니다. 베란다 천장 상태를 먼저 확인해 튼튼하게 고정합니다.</p>
-        <ul>
+          <h3>빨래건조대 설치 · 교체<span>베란다 천장형 · 철거 후 새로 고정</span></h3>
+          <p class="desc">처지거나 손잡이가 뻑뻑한 빨래건조대를 철거하고 새 제품으로 설치합니다. 베란다 천장 상태를 먼저 확인해 튼튼하게 고정합니다.</p>
+          <ul>
           <li>베란다 천장형 빨래건조대 설치</li>
           <li>노후 건조대 철거·교체</li>
           <li>천장 상태 확인 후 튼튼 고정</li>
-        </ul>
+          </ul>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ================= 강점 ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">WORK GALLERY</span>
+      <h2>실제 시공 현장, 사진으로 먼저 확인하세요</h2>
+      <p>구미·김천·칠곡·경산·경북 일대에서 직접 시공한 현장 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+    </div>
+    <div class="gal-tabs" role="group" aria-label="시공 사진 분류">
+        <button type="button" class="gal-tab is-on" data-filter="all" aria-pressed="true">전체 <b>13</b></button>
+        <button type="button" class="gal-tab" data-filter="mesh" aria-pressed="false">방충망·방범창 <b>5</b></button>
+        <button type="button" class="gal-tab" data-filter="pet" aria-pressed="false">펫도어·문수리 <b>4</b></button>
+        <button type="button" class="gal-tab" data-filter="vent" aria-pressed="false">환풍기·LED <b>2</b></button>
+        <button type="button" class="gal-tab" data-filter="etc" aria-pressed="false">후드·건조대 <b>2</b></button>
+    </div>
+    <div class="gal-grid" id="galGrid">
+        <button type="button" class="gal-item" data-cat="mesh" data-src="images/g-mesh-1.webp" data-cap="미세방충망 교체 시공 후 — 저녁 창밖 풍경" aria-label="미세방충망 교체 시공 후 — 저녁 창밖 풍경 크게 보기">
+          <img src="images/g-mesh-1.webp" alt="미세방충망 교체 시공 후 — 저녁 창밖 풍경" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="gal-cap">미세방충망 교체 시공 후 — 저녁 창밖 풍경</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="mesh" data-src="images/g-mesh-3.webp" data-cap="거실 베란다 3연창 미세방충망 교체" aria-label="거실 베란다 3연창 미세방충망 교체 크게 보기">
+          <img src="images/g-mesh-3.webp" alt="거실 베란다 3연창 미세방충망 교체" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="gal-cap">거실 베란다 3연창 미세방충망 교체</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="mesh" data-src="images/g-mesh-2.webp" data-cap="미세방충망 교체 후 — 창틀 마감까지" aria-label="미세방충망 교체 후 — 창틀 마감까지 크게 보기">
+          <img src="images/g-mesh-2.webp" alt="미세방충망 교체 후 — 창틀 마감까지" width="1200" height="1600" loading="lazy" decoding="async">
+          <span class="gal-cap">미세방충망 교체 후 — 창틀 마감까지</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="mesh" data-src="images/g-mesh-4.webp" data-cap="30메쉬 블랙 미세방충망 망 상태" aria-label="30메쉬 블랙 미세방충망 망 상태 크게 보기">
+          <img src="images/g-mesh-4.webp" alt="30메쉬 블랙 미세방충망 망 상태" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="gal-cap">30메쉬 블랙 미세방충망 망 상태</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="guard" data-src="images/g-guard-1.webp" data-cap="저층 주택·상가 방범창 설치" aria-label="저층 주택·상가 방범창 설치 크게 보기">
+          <img src="images/g-guard-1.webp" alt="저층 주택·상가 방범창 설치" width="900" height="1200" loading="lazy" decoding="async">
+          <span class="gal-cap">저층 주택·상가 방범창 설치</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="pet" data-src="images/g-pet-1.webp" data-cap="방문 펫도어 시공 — 타공·마감" aria-label="방문 펫도어 시공 — 타공·마감 크게 보기">
+          <img src="images/g-pet-1.webp" alt="방문 펫도어 시공 — 타공·마감" width="900" height="1200" loading="lazy" decoding="async">
+          <span class="gal-cap">방문 펫도어 시공 — 타공·마감</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="pet" data-src="images/g-pet-2.webp" data-cap="세탁실 문 펫도어 설치 완료" aria-label="세탁실 문 펫도어 설치 완료 크게 보기">
+          <img src="images/g-pet-2.webp" alt="세탁실 문 펫도어 설치 완료" width="900" height="1200" loading="lazy" decoding="async">
+          <span class="gal-cap">세탁실 문 펫도어 설치 완료</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="door" data-src="images/g-door-1.webp" data-cap="상가 강화유리문 보조키·열쇠 교체" aria-label="상가 강화유리문 보조키·열쇠 교체 크게 보기">
+          <img src="images/g-door-1.webp" alt="상가 강화유리문 보조키·열쇠 교체" width="780" height="1040" loading="lazy" decoding="async">
+          <span class="gal-cap">상가 강화유리문 보조키·열쇠 교체</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="door" data-src="images/g-lock-1.webp" data-cap="현관 도어락 교체 설치" aria-label="현관 도어락 교체 설치 크게 보기">
+          <img src="images/g-lock-1.webp" alt="현관 도어락 교체 설치" width="900" height="1200" loading="lazy" decoding="async">
+          <span class="gal-cap">현관 도어락 교체 설치</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="vent" data-src="images/g-vent-1.webp" data-cap="욕실환풍기 교체 — 천장 마감" aria-label="욕실환풍기 교체 — 천장 마감 크게 보기">
+          <img src="images/g-vent-1.webp" alt="욕실환풍기 교체 — 천장 마감" width="900" height="1599" loading="lazy" decoding="async">
+          <span class="gal-cap">욕실환풍기 교체 — 천장 마감</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="vent" data-src="images/g-led-1.webp" data-cap="LED 조명 교체 — 사무실 천장등" aria-label="LED 조명 교체 — 사무실 천장등 크게 보기">
+          <img src="images/g-led-1.webp" alt="LED 조명 교체 — 사무실 천장등" width="900" height="675" loading="lazy" decoding="async">
+          <span class="gal-cap">LED 조명 교체 — 사무실 천장등</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="etc" data-src="images/g-hood-1.webp" data-cap="주방후드(하츠 슬라이딩) 교체" aria-label="주방후드(하츠 슬라이딩) 교체 크게 보기">
+          <img src="images/g-hood-1.webp" alt="주방후드(하츠 슬라이딩) 교체" width="966" height="1288" loading="lazy" decoding="async">
+          <span class="gal-cap">주방후드(하츠 슬라이딩) 교체</span>
+        </button>
+        <button type="button" class="gal-item" data-cat="etc" data-src="images/g-dryer-1.webp" data-cap="베란다 천장형 빨래건조대 설치" aria-label="베란다 천장형 빨래건조대 설치 크게 보기">
+          <img src="images/g-dryer-1.webp" alt="베란다 천장형 빨래건조대 설치" width="900" height="1200" loading="lazy" decoding="async">
+          <span class="gal-cap">베란다 천장형 빨래건조대 설치</span>
+        </button>
+    </div>
+    <div class="gal-foot">
+      <p class="gal-note">사진은 모두 <b>이반장홈케어 실제 시공 현장</b>입니다. 우리 집과 비슷한 사례를 찾아 보시고, 사진을 문자로 보내주시면 견적을 안내드립니다.</p>
+      <a class="btn btn-gold" href="sms:010-6491-9566">내 집 사진 보내고 견적 받기</a>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="dark-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow" style="color:var(--gold-light)">FIELD VIDEO</span>
+      <h2>현장 영상으로 보는 시공 과정</h2>
+      <p>창문을 열고 닫는 손길, 후드와 환풍기를 뜯어낸 자리까지. 홈페이지에서 바로 재생해 확인하세요.</p>
+    </div>
+    <div class="video-grid">
+      <figure class="vcard">
+        <div class="vwrap">
+          <video controls playsinline preload="metadata" poster="images/poster-construction.webp" width="720" height="1280">
+            <source src="videos/construction-sagok.mp4" type="video/mp4">
+            이 브라우저에서는 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+        <figcaption>
+          <b>구미 사곡 e편한세상 · 미세방충망 교체</b>
+          <span>14초 · 실제 시공 현장 촬영</span>
+        </figcaption>
+      </figure>
+      <figure class="vcard">
+        <div class="vwrap">
+          <video controls playsinline preload="none" poster="images/poster-promo.webp" width="720" height="1280">
+            <source src="videos/promo-song.mp4" type="video/mp4">
+            이 브라우저에서는 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+        <figcaption>
+          <b>이반장홈케어 홍보송 뮤직비디오</b>
+          <span>1분 51초 · 우리 집 해결사</span>
+        </figcaption>
+      </figure>
+      <div class="shorts" aria-label="숏폼 채널 바로가기">
+        <a class="short" href="https://naver.me/FZovEbXo" target="_blank" rel="noopener">
+          <span class="short-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h11.5l4.5 4.5-4.5 4.5H4z"/><path d="M8 9.5v5"/></svg></span>
+          <span class="short-txt"><b>네이버 클립</b><span>겨울 창문 외풍 차단 3가지</span></span>
+          <span class="short-go">보기 →</span>
+        </a>
+        <a class="short" href="https://naver.me/5l2J2DjN" target="_blank" rel="noopener">
+          <span class="short-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h11.5l4.5 4.5-4.5 4.5H4z"/><path d="M8 9.5v5"/></svg></span>
+          <span class="short-txt"><b>네이버 클립</b><span>기특한방충망 · 원호 한누리타운</span></span>
+          <span class="short-go">보기 →</span>
+        </a>
+        <a class="short" href="https://naver.me/5ho8osFa" target="_blank" rel="noopener">
+          <span class="short-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h11.5l4.5 4.5-4.5 4.5H4z"/><path d="M8 9.5v5"/></svg></span>
+          <span class="short-txt"><b>네이버 클립</b><span>사곡 e편한세상 · 미세방충망</span></span>
+          <span class="short-go">보기 →</span>
+        </a>
+        <a class="short" href="https://www.instagram.com/reel/DgaDP8IRtph/" target="_blank" rel="noopener">
+          <span class="short-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="short-txt"><b>인스타그램 릴스</b><span>시공 현장 릴스 보기</span></span>
+          <span class="short-go">보기 →</span>
+        </a>
+        <a class="short" href="#gallery">
+          <span class="short-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4.5 17.5l5-4.5 4 3.5 3-2.5 3 3"/></svg></span>
+          <span class="short-txt"><b>시공 사진 더 보기</b><span>품목별 갤러리</span></span>
+          <span class="short-go">이동 →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="why" class="strengths">
   <div class="wrap">
     <div class="sec-head">
@@ -895,37 +1252,68 @@
 </section>
 
 <!-- ================= 채널 ================= -->
-<section id="channel">
+<section id="review">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-eyebrow">CHANNEL</span>
-      <h2>시공 현장은 채널에서 먼저</h2>
-      <p>작업 사진과 영상을 꾸준히 올리고 있습니다. 어떤 식으로 마감되는지 직접 확인해 보세요.</p>
+      <span class="sec-eyebrow">REAL REVIEW</span>
+      <h2>블로그에 남긴 시공 후기</h2>
+      <p>현장마다 사진과 함께 자세한 후기를 블로그에 정리해 두었습니다.</p>
     </div>
-    <div class="channel-grid">
-      <a class="ch" href="https://blog.naver.com/wpzmdlaek2" target="_blank" rel="noopener">
-        <span class="ch-badge blog">BLOG</span>
-        <h4>이반장홈케어 블로그</h4>
-        <p>방충망·방범창·펫도어·환풍기·도어락 시공 현장과 후기를 정리해 올립니다.</p>
-        <span class="go">블로그 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
+    <div class="rev-grid">
+      <a class="rev" href="https://blog.naver.com/wpzmdlaek1117/224498962244" target="_blank" rel="noopener">
+        <div class="rev-thumb"><img src="images/g-mesh-1.webp" alt="구미 방충망 교체｜사곡 e편한세상 미세방충망 시공 후기" loading="lazy" decoding="async" width="600" height="450"></div>
+        <div class="rev-body">
+          <span class="rev-tag">방충망</span>
+          <h4>구미 방충망 교체｜사곡 e편한세상 미세방충망 시공 후기</h4>
+          <p>낡은 방충망을 걷어내고 30메쉬 블랙 미세방충망으로 교체한 현장입니다.</p>
+          <span class="go">후기 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
       </a>
-      <a class="ch" href="https://blog.naver.com/wpzmdlaek1117" target="_blank" rel="noopener">
-        <span class="ch-badge blog">BLOG</span>
-        <h4>하루를 일년처럼</h4>
-        <p>시공 후기와 구미 동네 이야기를 같이 담는 두 번째 블로그입니다.</p>
-        <span class="go">블로그 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
+      <a class="rev" href="https://blog.naver.com/wpzmdlaek1117/224489447904" target="_blank" rel="noopener">
+        <div class="rev-thumb"><img src="images/g-hood-1.webp" alt="구미 주방후드 교체｜하츠 슬라이딩 후드 깔끔한 설치" loading="lazy" decoding="async" width="600" height="450"></div>
+        <div class="rev-body">
+          <span class="rev-tag">주방후드</span>
+          <h4>구미 주방후드 교체｜하츠 슬라이딩 후드 깔끔한 설치</h4>
+          <p>기름때가 가득한 노후 후드를 철거하고 슬라이딩 후드로 교체했습니다.</p>
+          <span class="go">후기 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
       </a>
-      <a class="ch" href="https://clip.naver.com/@ibanjang_homecare" target="_blank" rel="noopener">
-        <span class="ch-badge clip">CLIP</span>
-        <h4>네이버 클립 · 시공 영상</h4>
-        <p>짧은 영상으로 시공 과정과 마감 상태를 보여 드립니다.</p>
-        <span class="go">클립 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
+      <a class="rev" href="https://blog.naver.com/wpzmdlaek2/224479657078" target="_blank" rel="noopener">
+        <div class="rev-thumb"><img src="images/g-door-1.webp" alt="구미 상가 강화유리문 열쇠·유리문 보조키 교체 시공" loading="lazy" decoding="async" width="600" height="450"></div>
+        <div class="rev-body">
+          <span class="rev-tag">문수리</span>
+          <h4>구미 상가 강화유리문 열쇠·유리문 보조키 교체 시공</h4>
+          <p>상가 유리문이 잠기지 않던 문제를 보조키 교체로 해결한 현장입니다.</p>
+          <span class="go">후기 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+      <a class="rev" href="https://blog.naver.com/wpzmdlaek2/224470724416" target="_blank" rel="noopener">
+        <div class="rev-thumb"><img src="images/g-pet-1.webp" alt="구미펫도어 설치로 반려동물들과 편안한 일상을" loading="lazy" decoding="async" width="600" height="450"></div>
+        <div class="rev-body">
+          <span class="rev-tag">펫도어</span>
+          <h4>구미펫도어 설치로 반려동물들과 편안한 일상을</h4>
+          <p>세탁실 문에 펫도어를 타공·설치해 반려동물 출입을 편하게 만들었습니다.</p>
+          <span class="go">후기 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+    <div class="review-more">
+      <a href="https://blog.naver.com/wpzmdlaek2" target="_blank" rel="noopener">이반장홈케어 블로그
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="ghost" href="https://blog.naver.com/wpzmdlaek1117" target="_blank" rel="noopener">하루를 일년처럼
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="ghost" href="https://clip.naver.com/@ibanjang_homecare" target="_blank" rel="noopener">네이버 클립 · 시공 영상
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </div>
@@ -1046,6 +1434,8 @@
   "@type": "HomeAndConstructionBusiness",
   "name": "이반장홈케어",
   "url": "https://wpzmdlaek-cell.github.io/ibanjang-homecare/",
+  "image": "https://wpzmdlaek-cell.github.io/ibanjang-homecare/og-image.png",
+  "logo": "https://wpzmdlaek-cell.github.io/ibanjang-homecare/og-image.png",
   "description": "구미·김천·칠곡·경산·대구·예천·안동·의성·군위·영주 출장 시공 전문. 미세방충망·방범방충망 교체와 방범창 설치, 펫도어, 주방후드·욕실환풍기 교체, 문수리·도어락·LED 조명, 빨래건조대.",
   "telephone": "+82-10-6491-9566",
   "founder": {"@type": "Person", "name": "이상효"},
@@ -1152,6 +1542,101 @@
       userPaused = true;
       audio.pause();
     }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var grid = document.getElementById('galGrid');
+  if(!grid) return;
+  var items = [].slice.call(grid.querySelectorAll('.gal-item'));
+  var tabs = [].slice.call(document.querySelectorAll('.gal-tab'));
+  var FILTER = {mesh:['mesh','guard']};
+
+  function match(el, f){
+    if(f === 'all') return true;
+    var cats = FILTER[f] || [f];
+    return cats.indexOf(el.getAttribute('data-cat')) !== -1;
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      var f = t.getAttribute('data-filter');
+      tabs.forEach(function(x){ x.classList.toggle('is-on', x === t); x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+      items.forEach(function(it){ it.hidden = !match(it, f); });
+    });
+  });
+
+  // 라이트박스
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role','dialog');
+  lb.setAttribute('aria-modal','true');
+  lb.setAttribute('aria-label','시공 사진 크게 보기');
+  lb.innerHTML = '<span class="lb-count"></span>' +
+    '<button class="lb-close" type="button" aria-label="닫기">×</button>' +
+    '<div class="lb-stage">' +
+      '<button class="lb-btn lb-prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<img class="lb-img" alt="">' +
+      '<button class="lb-btn lb-next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></button>' +
+    '</div>' +
+    '<p class="lb-cap"><span></span></p>';
+  document.body.appendChild(lb);
+
+  var img = lb.querySelector('.lb-img'),
+      cap = lb.querySelector('.lb-cap span'),
+      cnt = lb.querySelector('.lb-count'),
+      idx = 0, list = [];
+
+  function visible(){ return items.filter(function(i){ return !i.hidden; }); }
+  function show(i){
+    list = visible();
+    if(!list.length) return;
+    idx = (i + list.length) % list.length;
+    var el = list[idx];
+    img.src = el.getAttribute('data-src');
+    img.alt = el.getAttribute('data-cap');
+    cap.textContent = el.getAttribute('data-cap');
+    cnt.textContent = (idx+1) + ' / ' + list.length;
+  }
+  function open(el){
+    list = visible();
+    show(list.indexOf(el));
+    lb.classList.add('is-open');
+    document.body.classList.add('lb-lock');
+    lb.querySelector('.lb-close').focus();
+  }
+  function close(){
+    lb.classList.remove('is-open');
+    document.body.classList.remove('lb-lock');
+  }
+  items.forEach(function(el){
+    el.addEventListener('click', function(){ open(el); });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
+  lb.querySelector('.lb-next').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  var tx = 0;
+  lb.addEventListener('touchstart', function(e){ if(e.touches.length===1) tx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx) > 45){ show(dx < 0 ? idx+1 : idx-1); }
+  }, {passive:true});
+  // 영상 재생 시 배경음악(홍보송)은 잠시 멈춤 — 소리가 겹치지 않게
+  var bgm = document.getElementById('ibanjang-bgm');
+  [].forEach.call(document.querySelectorAll('video'), function(v){
+    v.addEventListener('play', function(){
+      if(bgm && !bgm.paused){ try{ bgm.pause(); }catch(e){} }
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('is-open')) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowLeft') show(idx-1);
+    else if(e.key === 'ArrowRight') show(idx+1);
   });
 })();
 </script>
